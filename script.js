@@ -24,9 +24,14 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ─── Scroll Reveal ─────────────────────────────── */
+/* ─── Scroll Reveal ───────────────────────────────
+   Uses the CSS .reveal class defined in styles.css.
+   Inline styles are NOT used — they override class rules and
+   prevent .revealed from ever making elements visible.
+   Hero section is always visible (skip it from observer). */
+
 const revealEls = document.querySelectorAll(
-  '.hero-section, .product-tile, .about-section, .contact-section'
+  '.product-tile, .about-section, .contact-section'
 );
 
 const revealObserver = new IntersectionObserver((entries) => {
@@ -42,9 +47,7 @@ const revealObserver = new IntersectionObserver((entries) => {
 });
 
 revealEls.forEach(el => {
-  el.style.opacity = '0';
-  el.style.transform = 'translateY(20px)';
-  el.style.transition = 'opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1)';
+  el.classList.add('reveal');       // start hidden (CSS handles opacity/transform)
   revealObserver.observe(el);
 });
 
