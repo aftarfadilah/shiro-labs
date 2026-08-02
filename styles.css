@@ -693,17 +693,48 @@ img, svg { display: block; }
 .footer-links a:hover { color: rgba(255,255,255,0.70); }
 
 /* ═══════════════════════════════════════════════════════
-   SCROLL REVEAL (JS-applied)
+   SCROLL REVEAL — Pure CSS, no JS
+   @keyframes + animation-fill-mode: both ensures elements
+   are always visible once the page loads, regardless of
+   IntersectionObserver support in the environment.
    ═══════════════════════════════════════════════════════ */
 
-.reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
+
+/* Elements start visible immediately — no JS dependency */
+.product-tile,
+.about-section,
+.contact-section {
+  animation: fadeSlideUp 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Product tiles stagger via animation-delay */
+.product-tile:nth-child(1) { animation-delay: 60ms; }
+.product-tile:nth-child(2) { animation-delay: 160ms; }
+.product-tile:nth-child(3) { animation-delay: 260ms; }
+
+/* about + contact sections */
+.about-section    { animation-delay: 40ms; }
+.contact-section  { animation-delay: 80ms; }
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .product-tile,
+  .about-section,
+  .contact-section {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ═══════════════════════════════════════════════════════
@@ -767,6 +798,10 @@ img, svg { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .product-tile:hover { transform: none; }
   .contact-item:hover { transform: none; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .product-tile, .about-section, .contact-section {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
   html { scroll-behavior: auto; }
 }

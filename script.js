@@ -24,32 +24,9 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ─── Scroll Reveal ───────────────────────────────
-   Uses the CSS .reveal class defined in styles.css.
-   Inline styles are NOT used — they override class rules and
-   prevent .revealed from ever making elements visible.
-   Hero section is always visible (skip it from observer). */
-
-const revealEls = document.querySelectorAll(
-  '.product-tile, .about-section, .contact-section'
-);
-
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('revealed');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.08,
-  rootMargin: '0px 0px -24px 0px'
-});
-
-revealEls.forEach(el => {
-  el.classList.add('reveal');       // start hidden (CSS handles opacity/transform)
-  revealObserver.observe(el);
-});
+/* ─── No scroll-reveal JS — all animation is CSS-only.
+   Pure @keyframes + animation-fill-mode: both ensures
+   elements are always visible without any JS dependency. */
 
 /* ─── Smooth anchor scroll (offset for fixed nav) ─── */
 const NAV_H = 48;
