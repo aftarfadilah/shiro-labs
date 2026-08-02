@@ -1,4 +1,4 @@
-/* ─── Hamburger Menu ─────────────────────────────────── */
+/* ─── Hamburger Menu ───────────────────────────── */
 const hamburger = document.getElementById('hamburger');
 const navLinks  = document.getElementById('nav-links');
 
@@ -24,50 +24,39 @@ document.addEventListener('click', (e) => {
   }
 });
 
-/* ─── Scroll Reveal (Intersection Observer) ──────────── */
-const revealEls = document.querySelectorAll('.card, .about-card, .contact-inner');
+/* ─── Scroll Reveal ─────────────────────────────── */
+const revealEls = document.querySelectorAll(
+  '.hero-section, .product-tile, .about-section, .contact-section'
+);
 
 const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry, i) => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
-      // Staggered reveal for card grids
-      const delay = entry.target.closest('.card-grid')
-        ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 80
-        : 0;
-      setTimeout(() => {
-        entry.target.classList.add('revealed');
-      }, delay);
+      entry.target.classList.add('revealed');
       revealObserver.unobserve(entry.target);
     }
   });
 }, {
-  threshold: 0.1,
-  rootMargin: '0px 0px -32px 0px'
+  threshold: 0.08,
+  rootMargin: '0px 0px -24px 0px'
 });
 
-revealEls.forEach(el => revealObserver.observe(el));
+revealEls.forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1)';
+  revealObserver.observe(el);
+});
 
-/* ─── Header scroll state ─────────────────────────────── */
-const header = document.getElementById('site-header');
-
-const headerObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    header.classList.toggle('scrolled', !entry.isIntersecting);
-  });
-}, { threshold: 0, rootMargin: '-64px 0px 0px 0px' });
-
-const hero = document.querySelector('.hero');
-if (hero) headerObserver.observe(hero);
-
-/* ─── Smooth anchor scroll (offset for fixed header) ─── */
-const HEADER_OFFSET = 64;
+/* ─── Smooth anchor scroll (offset for fixed nav) ─── */
+const NAV_H = 48;
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
   anchor.addEventListener('click', (e) => {
     const target = document.querySelector(anchor.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    const top = target.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET;
+    const top = target.getBoundingClientRect().top + window.scrollY - NAV_H;
     window.scrollTo({ top, behavior: 'smooth' });
   });
 });

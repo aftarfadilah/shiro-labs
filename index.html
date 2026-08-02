@@ -3,205 +3,103 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Shiro Labs — AI & Technology Experiments</title>
-  <meta name="description" content="Shiro Labs is an AI research and software development studio building intuitive tools — from AI hiring to pet care and fitness.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <title>Shiro Labs — AI &amp; Technology Experiments</title>
+  <meta name="description" content="Shiro Labs is an AI research and software studio building tools that feel right — from AI hiring to pet care and fitness.">
+  <!-- No CDN font needed — Apple uses SF Pro (system font) -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <!-- Subtle ambient background shapes -->
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient-blob blob-1"></div>
-    <div class="ambient-blob blob-2"></div>
-    <div class="ambient-blob blob-3"></div>
-  </div>
-
-  <!-- Navigation -->
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a href="#" class="logo" aria-label="Shiro Labs home">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <circle cx="17" cy="17" r="15.5" stroke="url(#hg)" stroke-width="1.5"/>
-          <circle cx="17" cy="17" r="6.5" fill="url(#hg)"/>
-          <defs>
-            <linearGradient id="hg" x1="0" y1="0" x2="34" y2="34" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#c9a84c"/>
-              <stop offset="100%" stop-color="#7c6a2f"/>
-            </linearGradient>
-          </defs>
+  <!-- Navigation — Apple translucent dark glass -->
+  <header class="nav-bar" id="nav-bar" role="banner">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="Shiro Labs">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="9" cy="9" r="8" stroke="white" stroke-opacity="0.65" stroke-width="1"/>
+          <circle cx="9" cy="9" r="3.5" fill="white" fill-opacity="0.85"/>
         </svg>
         <span>Shiro Labs</span>
       </a>
 
-      <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="nav-links" id="nav-links" role="navigation">
-        <a href="#experiments">Experiments</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav-links" id="nav-links" role="navigation" aria-label="Main navigation">
+        <a href="#experiments" class="nav-link">Experiments</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#contact" class="nav-link">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
 
-    <!-- Hero -->
-    <section class="hero" id="home">
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <p class="hero-eyebrow">AI &middot; Research &middot; Software</p>
-          <h1 class="hero-title">
-            Building technology<br>
-            that <em>feels</em> right.
-          </h1>
-          <p class="hero-desc">
-            Shiro Labs is a focused AI research and software studio. We build tools that solve
-            real problems — from hiring workflows to pet care and personal fitness — with craft
-            and intention at every layer.
-          </p>
-          <div class="hero-actions">
-            <a href="#experiments" class="btn btn-primary">See our work</a>
-            <a href="#contact" class="btn btn-ghost">Get in touch</a>
-          </div>
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-          <div class="hero-card-stack">
-            <div class="stack-card stack-card-back"></div>
-            <div class="stack-card stack-card-mid"></div>
-            <div class="stack-card stack-card-front">
-              <div class="stack-card-dot"></div>
-              <span>Shiro Labs</span>
-            </div>
-          </div>
+    <!-- ═══ HERO — Dark, cinematic ══════════════════════════ -->
+    <section class="hero-section" id="home">
+      <div class="hero-content">
+        <p class="hero-eyebrow">AI &nbsp;·&nbsp; Research &nbsp;·&nbsp; Software</p>
+        <h1 class="hero-headline">Building technology<br>that feels right.</h1>
+        <p class="hero-subhead">Shiro Labs is a focused studio crafting AI-powered tools — from hiring workflows to pet care and personal fitness.</p>
+        <div class="hero-ctas">
+          <a href="#experiments" class="cta-pill cta-solid">See our work</a>
+          <a href="#contact" class="cta-pill cta-outline-light">Get in touch</a>
         </div>
       </div>
     </section>
 
-    <!-- Experiments -->
-    <section class="experiments" id="experiments">
-      <div class="container">
-        <p class="section-eyebrow">Current Work</p>
-        <h2 class="section-title">Experiments &amp; Projects</h2>
-        <p class="section-desc">
-          Active products and ongoing research. Each one is a bet on where AI and software
-          can make something genuinely better.
-        </p>
+    <!-- ═══ EXPERIMENTS — Light ════════════════════════════ -->
+    <section class="experiments-section" id="experiments">
+      <div class="section-container">
+        <p class="section-label">Current Work</p>
+        <h2 class="section-headline">Three bets on<br>what&rsquo;s next.</h2>
 
-        <div class="card-grid">
+        <div class="product-grid">
 
           <!-- Cariin -->
-          <article class="card">
-            <div class="card-top">
-              <div class="card-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                  <circle cx="9" cy="7" r="4"/>
-                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                </svg>
-              </div>
-              <div class="card-tags">
-                <span class="tag tag-gold">AI</span>
-                <span class="tag tag-slate">Active</span>
-              </div>
+          <article class="product-tile product-tile-dark">
+            <div class="tile-body">
+              <p class="tile-category">AI &nbsp;·&nbsp; Active</p>
+              <h3 class="tile-name">Cariin</h3>
+              <p class="tile-descriptor">AI Candidate Screener</p>
+              <p class="tile-copy">B2B hiring platform with AI-powered skill matching. Upload CVs, let the model match candidates to roles — built for HR teams who need speed without sacrificing quality.</p>
             </div>
-            <h3 class="card-title">Cariin</h3>
-            <p class="card-subtitle">AI Candidate Screener</p>
-            <p class="card-body-text">
-              B2B hiring platform with AI-powered skill matching. Upload CVs, let the model
-              match candidates to roles — built for HR teams who need speed without
-              sacrificing quality.
-            </p>
-            <div class="card-bottom">
-              <div class="card-stack-tags">
-                <span>Next.js</span>
-                <span>Claude API</span>
-                <span>Prisma</span>
-              </div>
-              <a href="#" class="card-arrow" aria-label="View Cariin">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
+            <div class="tile-links">
+              <a href="#" class="tile-link tile-link-solid">Learn more</a>
+              <a href="#" class="tile-link tile-link-ghost" aria-label="View Cariin project">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             </div>
           </article>
 
           <!-- PawPrint -->
-          <article class="card">
-            <div class="card-top">
-              <div class="card-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M10 5.172C10 3.782 8.423 2.679 6.5 3c-2.823.47-4.113 6.006-4 7 .08.703 1.725 1.722 3.656 1 1.261-.472 1.96-1.45 2.344-2.5"/>
-                  <path d="M14.267 5.172c0-1.39 1.577-2.493 3.5-2.172 2.823.47 4.113 6.006 4 7-.08.703-1.725 1.722-3.656 1-1.261-.472-1.855-1.45-2.239-2.5"/>
-                  <path d="M8 14v.5"/>
-                  <path d="M16 14v.5"/>
-                  <path d="M11.25 16.25h1.5L12 17l-.75-.75z"/>
-                  <path d="M4.42 11.247A13.152 13.152 0 0 0 4 14.556C4 18.728 7.582 21 12 21s8-2.272 8-6.444c0-1.061-.162-2.2-.493-3.309m-9.243-6.082A8.801 8.801 0 0 1 12 5c.78 0 1.5.108 2.161.306"/>
-                </svg>
-              </div>
-              <div class="card-tags">
-                <span class="tag tag-gold">AI</span>
-                <span class="tag tag-slate">Active</span>
-              </div>
+          <article class="product-tile product-tile-light">
+            <div class="tile-body">
+              <p class="tile-category">AI &nbsp;·&nbsp; Active</p>
+              <h3 class="tile-name">PawPrint</h3>
+              <p class="tile-descriptor">AI Pet Health Companion</p>
+              <p class="tile-copy">Flutter-powered pet health tracker with AI care recommendations. Built around Milo&rsquo;s needs — health logs, vet reminders, and personalized guidance for pet owners who care deeply.</p>
             </div>
-            <h3 class="card-title">PawPrint</h3>
-            <p class="card-subtitle">AI Pet Health Companion</p>
-            <p class="card-body-text">
-              Flutter-powered cross-platform pet health tracker with AI-assisted care
-              recommendations. Track Milo&rsquo;s health, reminders, and vet visits — built
-              with a personal touch for pet owners who care deeply.
-            </p>
-            <div class="card-bottom">
-              <div class="card-stack-tags">
-                <span>Flutter</span>
-                <span>Dart</span>
-                <span>AI APIs</span>
-              </div>
-              <a href="#" class="card-arrow" aria-label="View PawPrint">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
+            <div class="tile-links">
+              <a href="#" class="tile-link tile-link-solid">Learn more</a>
+              <a href="#" class="tile-link tile-link-ghost" aria-label="View PawPrint project">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             </div>
           </article>
 
           <!-- Strion -->
-          <article class="card">
-            <div class="card-top">
-              <div class="card-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 20V10"/>
-                  <path d="M12 20V4"/>
-                  <path d="M6 20v-6"/>
-                </svg>
-              </div>
-              <div class="card-tags">
-                <span class="tag tag-teal">App</span>
-                <span class="tag tag-slate">Live</span>
-              </div>
+          <article class="product-tile product-tile-dark">
+            <div class="tile-body">
+              <p class="tile-category">App &nbsp;·&nbsp; Live</p>
+              <h3 class="tile-name">Strion</h3>
+              <p class="tile-descriptor">AI Fitness Companion</p>
+              <p class="tile-copy">Teal and gold training companion with personalized workout tracking, session history, and AI-generated insights. Structure without noise — for people who take their training seriously.</p>
             </div>
-            <h3 class="card-title">Strion</h3>
-            <p class="card-subtitle">AI Fitness Companion</p>
-            <p class="card-body-text">
-              Teal and gold fitness app — an AI-integrated training companion with personalized
-              workout tracking, session history, and progress insights. Built for people who
-              want structure without the noise.
-            </p>
-            <div class="card-bottom">
-              <div class="card-stack-tags">
-                <span>Flutter</span>
-                <span>Dart</span>
-                <span>GoRouter</span>
-              </div>
-              <a href="https://strion.shiro-labs.tech" target="_blank" rel="noopener noreferrer" class="card-arrow" aria-label="View Strion">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"/>
-                </svg>
+            <div class="tile-links">
+              <a href="https://strion.shiro-labs.tech" target="_blank" rel="noopener noreferrer" class="tile-link tile-link-solid">Open app</a>
+              <a href="https://strion.shiro-labs.tech" target="_blank" rel="noopener noreferrer" class="tile-link tile-link-ghost" aria-label="View Strion app">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             </div>
           </article>
@@ -210,107 +108,84 @@
       </div>
     </section>
 
-    <!-- About -->
-    <section class="about" id="about">
-      <div class="container">
-        <div class="about-card">
-          <div class="about-content">
-            <p class="section-eyebrow">Who We Are</p>
-            <h2 class="section-title about-title">Engineering<br>with intent.</h2>
-            <p class="about-para">
-              Shiro Labs was founded on a simple belief: <strong>AI should make life easier,
-              not more complex.</strong> We&rsquo;re a focused team building tools that solve
-              real problems — from automating tedious hiring workflows to helping pet owners
-              keep their companions healthy.
-            </p>
-            <p class="about-para">
-              We work across the full stack, from research and prototype to production-grade
-              software. Our background spans QA engineering, AI integration, Flutter mobile
-              development, and modern web tooling.
-            </p>
-            <div class="about-links">
-              <a href="https://github.com/aftarfadilah" target="_blank" rel="noopener noreferrer" class="about-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-                GitHub
-              </a>
-              <a href="https://linkedin.com/in/aftarfadilah" target="_blank" rel="noopener noreferrer" class="about-link">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-                LinkedIn
-              </a>
-            </div>
+    <!-- ═══ ABOUT — Dark ══════════════════════════════════ -->
+    <section class="about-section" id="about">
+      <div class="section-container">
+        <p class="section-label">Who We Are</p>
+        <h2 class="section-headline">Engineering<br>with intent.</h2>
+        <div class="about-body">
+          <p class="about-para">
+            Shiro Labs was founded on a simple belief: <strong>AI should make life easier, not more complex.</strong>
+            We build tools that solve real problems — from automating hiring workflows to helping pet owners keep their companions healthy.
+          </p>
+          <p class="about-para">
+            We work across the full stack: research, prototype, and production. Our background spans QA engineering, AI integration, Flutter development, and modern web tooling — with a shared commitment to making technology feel intuitive rather than intimidating.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-block">
+            <span class="stat-num">3</span>
+            <span class="stat-lbl">Live Products</span>
           </div>
-          <div class="about-stats" aria-label="Studio stats">
-            <div class="stat">
-              <span class="stat-num">3</span>
-              <span class="stat-label">Live Products</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-num">AI</span>
-              <span class="stat-label">Core Focus</span>
-            </div>
-            <div class="stat-divider"></div>
-            <div class="stat">
-              <span class="stat-num">Full</span>
-              <span class="stat-label">Stack Builder</span>
-            </div>
+          <div class="stat-block">
+            <span class="stat-num">AI</span>
+            <span class="stat-lbl">Core Focus</span>
           </div>
+          <div class="stat-block">
+            <span class="stat-num">Full</span>
+            <span class="stat-lbl">Stack</span>
+          </div>
+        </div>
+        <div class="about-social">
+          <a href="https://github.com/aftarfadilah" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/aftarfadilah" target="_blank" rel="noopener noreferrer" class="social-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="contact-inner">
-          <div class="contact-left">
-            <p class="section-eyebrow">Work With Us</p>
-            <h2 class="section-title contact-title">Let&rsquo;s build<br>something real.</h2>
-            <p class="contact-desc">
-              Interested in collaborating, investing, or just want to talk about what we&rsquo;re
-              building? We&rsquo;d love to hear from you.
-            </p>
-          </div>
-          <div class="contact-links">
-            <a href="mailto:hello@shiro-labs.dev" class="contact-item">
-              <div class="contact-item-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                  <polyline points="22,6 12,13 2,6"/>
-                </svg>
-              </div>
-              <div>
-                <span class="contact-item-label">Email</span>
-                <span class="contact-item-value">hello@shiro-labs.dev</span>
-              </div>
-            </a>
-            <a href="https://github.com/aftarfadilah" target="_blank" rel="noopener noreferrer" class="contact-item">
-              <div class="contact-item-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                </svg>
-              </div>
-              <div>
-                <span class="contact-item-label">GitHub</span>
-                <span class="contact-item-value">@aftarfadilah</span>
-              </div>
-            </a>
-            <a href="https://linkedin.com/in/aftarfadilah" target="_blank" rel="noopener noreferrer" class="contact-item">
-              <div class="contact-item-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                </svg>
-              </div>
-              <div>
-                <span class="contact-item-label">LinkedIn</span>
-                <span class="contact-item-value">Aftar Fadilah</span>
-              </div>
-            </a>
-          </div>
+    <!-- ═══ CONTACT — Light ═══════════════════════════════ -->
+    <section class="contact-section" id="contact">
+      <div class="section-container">
+        <p class="section-label">Work With Us</p>
+        <h2 class="section-headline">Let&rsquo;s build<br>something real.</h2>
+        <p class="contact-desc">Interested in collaborating, investing, or just want to talk about what we&rsquo;re building? We&rsquo;d love to hear from you.</p>
+        <div class="contact-items">
+          <a href="mailto:hello@shiro-labs.dev" class="contact-item">
+            <div class="contact-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-type">Email</span>
+              <span class="contact-value">hello@shiro-labs.dev</span>
+            </div>
+            <svg class="contact-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://github.com/aftarfadilah" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div class="contact-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-type">GitHub</span>
+              <span class="contact-value">@aftarfadilah</span>
+            </div>
+            <svg class="contact-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://linkedin.com/in/aftarfadilah" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div class="contact-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            </div>
+            <div class="contact-text">
+              <span class="contact-type">LinkedIn</span>
+              <span class="contact-value">Aftar Fadilah</span>
+            </div>
+            <svg class="contact-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
         </div>
       </div>
     </section>
@@ -318,9 +193,9 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
+    <div class="footer-inner">
       <p class="footer-copy">&copy; 2025 Shiro Labs. Built with intent.</p>
-      <nav class="footer-nav" aria-label="Footer navigation">
+      <nav class="footer-links" aria-label="Footer navigation">
         <a href="#home">Home</a>
         <a href="#experiments">Experiments</a>
         <a href="#about">About</a>
